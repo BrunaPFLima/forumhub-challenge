@@ -1,5 +1,6 @@
 package br.com.desafio.forumhub.domain.topico;
 
+import br.com.desafio.forumhub.domain.curso.Curso;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
@@ -74,4 +75,19 @@ class TopicoServiceTest {
         // 4. nunca salva
         verify(topicoRepository, never()).save(any());
     }
+    @Test
+    void criaTopicoComSucesso() {
+        var dados = new DadosCadastroTopico("Titulo", "Mensagem", null, null, 1L, 1L);
+
+        // faz de conta: usuário e curso existem
+        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(mock(Usuario.class)));
+        when(cursoRepository.findById(1L)).thenReturn(Optional.of(mock(Curso.class)));
+
+        // tenta: criar o tópico
+        service.criarTopico(dados);
+
+        // confere: salvou uma vez
+        verify(topicoRepository, times(1)).save(any());
+    }
+
 }
